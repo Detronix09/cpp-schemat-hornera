@@ -1,0 +1,23 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+int main(){
+	vector <int> wsp = {-5, 1, -2, 0, 3}, wynik;
+	int st = 4, mZ = -2;
+
+	wynik.resize(st + 1);
+
+	for (int i = st; i >= 0; i--) {
+		if (i == st) wynik[i] = wsp[i];
+		else wynik[i] = wynik[i + 1] * mZ + wsp[i];
+	}
+
+	for (int i = st; i > 0; i--) {
+		if (st > 0) {
+			st--;
+			cout << wynik[i] << "x^" << st << " ";
+		}
+		else cout << wynik[i];
+
+	}
+}
